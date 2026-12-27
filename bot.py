@@ -14,7 +14,7 @@ from aiogram.types import (
 )
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-WEBAPP_URL = "https://fartom1.github.io/"
+WEBAPP_URL = "https://fartom.github.io/"
 MINIAPP_URL = "https://t.me/mauvi2_bot/heart"
 
 router = Router()
