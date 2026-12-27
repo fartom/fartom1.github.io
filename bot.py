@@ -14,7 +14,8 @@ from aiogram.types import (
 )
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-WEBAPP_URL = "https://fartom.github.io/"
+WEBAPP_URL = "https://fartom1.github.io/"
+MINIAPP_URL = "https://t.me/mauvi2_bot/heart"
 
 router = Router()
 
@@ -22,7 +23,12 @@ router = Router()
 def webapp_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="Открыть сердце", web_app=WebAppInfo(url=WEBAPP_URL))]
+            [
+                InlineKeyboardButton(
+                    text="Открыть сердце",
+                    web_app=WebAppInfo(url=WEBAPP_URL),
+                )
+            ]
         ]
     )
 
@@ -30,7 +36,12 @@ def webapp_keyboard() -> InlineKeyboardMarkup:
 def inline_url_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="Открыть сердце", url=WEBAPP_URL)]
+            [
+                InlineKeyboardButton(
+                    text="Открыть сердце",
+                    url=MINIAPP_URL,
+                )
+            ]
         ]
     )
 
