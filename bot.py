@@ -1,4 +1,6 @@
 import asyncio
+import os
+
 from aiogram import Bot, Dispatcher, Router
 from aiogram.filters import CommandStart
 from aiogram.types import (
@@ -11,7 +13,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-BOT_TOKEN = "9217710959:AAFaKTcjuqeorJQDsWzLcbqOTmut6LqesJ8"
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 WEBAPP_URL = "https://fartom.github.io/"
 
 router = Router()
@@ -25,9 +27,20 @@ def webapp_keyboard() -> InlineKeyboardMarkup:
     )
 
 
+def inline_url_keyboard() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text="Открыть сердце", url=WEBAPP_URL)]
+        ]
+    )
+
+
 @router.message(CommandStart())
 async def cmd_start(message: Message) -> None:
-    await message.answer("Нажми кнопку, чтобы запустить:", reply_markup=webapp_keyboard())
+    await message.answer(
+        "Нажми кнопку, чтобы запустить:",
+        reply_markup=webapp_keyboard(),
+    )
 
 
 @router.inline_query()
@@ -39,7 +52,7 @@ async def inline_heart(query: InlineQuery) -> None:
         input_message_content=InputTextMessageContent(
             message_text="Нажми кнопку ниже, чтобы открыть анимацию:"
         ),
-        reply_markup=webapp_keyboard(),
+        reply_markup=inline_url_keyboard(),
     )
     await query.answer([result], cache_time=1, is_personal=True)
 
